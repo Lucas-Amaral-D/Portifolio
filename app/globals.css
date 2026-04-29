@@ -1,0 +1,122 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #F8F9FB;
+  --surface-strong: #FFFFFF;
+  --line: #E7E8F2;
+  --purple: #7C6FF7;
+  --purple-dark: #5B50D9;
+  --blue: #3B82F6;
+  --ink: #15162B;
+  --text: #4A4A6A;
+  --muted: #777895;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Sora', sans-serif;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+}
+
+::selection {
+  background: #EEF0FF;
+  color: var(--purple-dark);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C6C9E5;
+  border: 2px solid var(--surface);
+  border-radius: 999px;
+}
+
+.code-text {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(124, 111, 247, 0.22);
+  border-radius: 999px;
+  background: #EEF0FF;
+  color: var(--purple-dark);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 12px;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(124, 111, 247, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 111, 247, 0.11) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, black, transparent 82%);
+}
+
+.project-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(91, 80, 217, 0.13) 1px, transparent 0),
+    linear-gradient(180deg, rgba(238, 242, 255, 0.85), rgba(248, 249, 251, 0));
+  background-size: 28px 28px, 100% 100%;
+}
+
+.contact-lines {
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(124, 111, 247, 0.08) 18% 18.3%, transparent 18.3% 100%),
+    linear-gradient(65deg, transparent 0 62%, rgba(59, 130, 246, 0.08) 62% 62.3%, transparent 62.3% 100%);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(231, 232, 242, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
